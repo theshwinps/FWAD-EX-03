@@ -1,36 +1,132 @@
-Ex 03 - CRUD Web Application Development Using Django
+# Ex.03 Design a Website for Server Side Processing
+## Date: 14-11-2026
 
-AIM
+## AIM:
+To create a web page to calculate Churn Rate using server-side scripts.
 
-To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
+## FORMULA:
+Churn Rate = (CustLost / InitCust) * 100
+<br> InitCust --> Initial Customers Count
+<br> CustLost --> Customers Lost Count
 
-DESIGN STEPS
+## DESIGN STEPS:
 
-Step 1: Create a Django project and an application.
+### Step 1:
+Clone the repository from GitHub.
 
-Step 2:Define the Student model with the required fields (Name and Email).
+### Step 2:
+Create Django Admin project.
 
-Step 3:Run migrations to create the database table.
+### Step 3:
+Create a New App under the Django Admin project.
 
-Step 4:Configure URL routing for Home, Add, Update, and Delete operations.
+### Step 4:
+Create a HTML file to implement form based input and output.
 
-Step 5:Create the home() view to retrieve and display all student records.
+### Step 5:
+Create python programs for views and urls to perform server side processing.
 
-Step 6:Create the add() view to insert a new student record into the database.
+### Step 6:
+Receive input values from the form using request.POST.get().
 
-Step 7:Create the update() view to modify an existing student record using its ID.
+### Step 7:
+Calculate the Result using the given formula.
 
-Step 8:Create the delete() view to remove a student record using its ID.
+### Step 8:
+Display the calculated result in the server console.
 
-Step 9:Design the HTML page with separate forms/buttons for Add, View, Update, and Delete operations.
+### Step 9:
+Render the result to the HTML template.
 
-Step 10:Run the Django development server and perform all CRUD operations through the web browser.
+### Step 10:
+Publish the website in Localhost.
 
-PROGRAM
+## PROGRAM:
+```
+index.html
 
-OUTPUT
+<html>
+  <head>
+    <title>CALCULATIONS</title>
+  </head>
+  <body>
+    <center>
+      <h1>AAKASH M (26001770)</h1>
+      <h1>Cumulative Churn Rate</h1>
+      <form method="POST">
+        {% csrf_token %}
+        <label>
+          Initial Customers Count :
+          <input
+            type="number"
+            value="{{ Initial_Customers_Count }}"
+            name="InitCust"
+          />
+        </label>
+        <br />
+        <br />
+        <label>
+          Customers Lost Count :
+          <input
+            type="number"
+            value="{{ Customers_Lost_Count }}"
+            name="CustLost"
+          />
+        </label>
+        <br />
+        <br />
+        <input type="submit" value="Calculate" />
+        <br />
+        <br />
+        <label>
+          Cumulative Churn Rate :
+          <input type="number" value="{{ area }}" readonly />
+        </label>
+      </form>
+    </center>
+  </body>
+</html>
 
-RESULT
+views.py
 
-A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
+from django.shortcuts import render
 
+def cumChurn_Rate_area(request):
+    Initial_Customers_Count= float(request.POST.get('InitCust', '0'))
+    Customers_Lost_Count= float(request.POST.get('CustLost', '0'))
+
+    area = (Customers_Lost_Count / Initial_Customers_Count)*100 if request.method == 'POST' and Initial_Customers_Count != 0 else 0
+
+    print("Initial Customers Count =", Initial_Customers_Count)
+    print("Customers Lost Count =", Customers_Lost_Count)
+    print("Cumulative Churn Rate =", area)
+
+    return render(
+        request,
+        'AAKA/index.html',
+        {'Initial_Customers_Count': Initial_Customers_Count, 'Customers_Lost_Count': Customers_Lost_Count, 'area': area}
+    )
+
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from AAKA import views
+
+urlpatterns = [
+    path('', views.cumChurn_Rate_area, name='cumChurn_Rate_area'),
+]
+```
+
+## OUTPUT - SERVER SIDE:
+
+<img width="922" height="247" alt="Screenshot 2026-12-18 210211" src="https://github.com/user-attachments/assets/e202453c-db44-429b-a441-6aad74625bdd" />
+
+
+## OUTPUT - WEBPAGE:
+
+<img width="868" height="356" alt="Screenshot 2026-12-18 210336" src="https://github.com/user-attachments/assets/81eebd3f-7c15-4652-9b93-742ace3643c2" />
+
+
+## RESULT:
+The the web page to calculate Churn Rate using server-side scripts is created successfully.
