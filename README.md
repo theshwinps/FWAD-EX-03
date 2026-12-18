@@ -51,7 +51,7 @@ index.html
   </head>
   <body>
     <center>
-      <h1>AAKASH M (26001770)</h1>
+      <h1>THESHWIN P S (26005632)</h1>
       <h1>Cumulative Churn Rate</h1>
       <form method="POST">
         {% csrf_token %}
@@ -125,7 +125,8 @@ urlpatterns = [
 
 ## OUTPUT - WEBPAGE:
 
-<img width="868" height="356" alt="Screenshot 2026-12-18 210336" src="https://github.com/user-attachments/assets/81eebd3f-7c15-4652-9b93-742ace3643c2" />
+<img width="1090" height="543" alt="image" src="https://github.com/user-attachments/assets/a5093443-b99f-47cb-9a89-a3e2351771e6" />
+
 
 
 ## RESULT:
